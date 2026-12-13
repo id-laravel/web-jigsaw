@@ -105,7 +105,39 @@ Jadi, cara tepat untuk *resolve conflict* adalah:
 
 
 
+## composer.json vs composer.lock
+
+Dua file ini sering dikira sama, padahal fungsinya berbeda:
+
+| | `composer.json` | `composer.lock` |
+|---|---|---|
+| Siapa yang membuat | Programmer, manual (atau lewat `composer init` dan `composer require`) | Composer, otomatis |
+| Isinya | Package yang dibutuhkan beserta batasan versi, misalnya `"laravel/framework": "^6.0"` | Versi persis setiap package yang terpasang, termasuk package turunannya |
+| Berubah ketika | Kamu menambah atau mengubah kebutuhan package | `composer update` atau `composer require` dijalankan |
+| Dibaca `composer install` | Hanya jika `composer.lock` belum ada | Selalu, jika ada |
+| Di-commit ke Git | Ya | Ya, agar semua orang dan server memakai versi yang sama ([kata dokumentasi Composer](https://getcomposer.org/doc/01-basic-usage.md#commit-your-composer-lock-file-to-version-control)) |
+
+Singkatnya: `composer.json` berisi **apa yang kamu minta**, `composer.lock` berisi **apa yang benar-benar terpasang**. Jika `composer.lock` sudah ada, `composer install` memakai versi di dalamnya, bukan versi terbaru. Jika belum ada, Composer menentukan versi dari `composer.json` lalu membuat `composer.lock` ([dokumentasi `install`](https://getcomposer.org/doc/03-cli.md#install-i)).
+
+## Composer vs npm
+
+Composer dan npm sama-sama *package manager*, tetapi untuk ekosistem yang berbeda: Composer untuk PHP, npm untuk JavaScript (Node.js). Proyek Laravel biasanya memakai keduanya, Composer untuk package PHP dan npm untuk aset frontend seperti JavaScript dan CSS.
+
+| | Composer | npm |
+|---|---|---|
+| Untuk | PHP | JavaScript / Node.js |
+| Sumber package | [Packagist](https://packagist.org/) | [npm registry](https://www.npmjs.com/) |
+| Daftar kebutuhan | `composer.json` | `package.json` |
+| Lock file | `composer.lock` | `package-lock.json` |
+| Folder hasil install | `vendor/` | `node_modules/` |
+| Pasang sesuai lock file | `composer install` | `npm ci` ([dokumentasi](https://docs.npmjs.com/cli/commands/npm-ci)) |
+| Perbarui package | `composer update` | `npm update` ([dokumentasi](https://docs.npmjs.com/cli/commands/npm-update)) |
+
+Konsepnya sejajar dengan pembahasan di atas: `composer install` memakai `composer.lock`, mirip `npm ci` yang memakai `package-lock.json`. Bedanya, `npm ci` berhenti dengan pesan error jika isi `package-lock.json` tidak cocok dengan `package.json`, dan tidak pernah mengubah lock file. `npm install` lebih longgar karena bisa memperbarui `package-lock.json`.
+
 ## Referensi
 
 1. https://adamcod.es/2013/03/07/composer-install-vs-composer-update.html#fn1
 2. https://getcomposer.org/
+3. https://getcomposer.org/doc/01-basic-usage.md
+4. https://docs.npmjs.com/cli/commands/npm-ci
