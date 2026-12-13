@@ -114,7 +114,7 @@ Dua file ini sering dikira sama, padahal fungsinya berbeda:
 | Siapa yang membuat | Programmer, manual (atau lewat `composer init` dan `composer require`) | Composer, otomatis |
 | Isinya | Package yang dibutuhkan beserta batasan versi, misalnya `"laravel/framework": "^6.0"` | Versi persis setiap package yang terpasang, termasuk package turunannya |
 | Berubah ketika | Kamu menambah atau mengubah kebutuhan package | `composer update` atau `composer require` dijalankan |
-| Dibaca `composer install` | Hanya jika `composer.lock` belum ada | Selalu, jika ada |
+| Dibaca `composer install` | Selalu. Jika `composer.lock` ada, versi yang dipasang diambil dari lock | Dipakai jika ada |
 | Di-commit ke Git | Ya | Ya, agar semua orang dan server memakai versi yang sama ([kata dokumentasi Composer](https://getcomposer.org/doc/01-basic-usage.md#commit-your-composer-lock-file-to-version-control)) |
 
 Singkatnya: `composer.json` berisi **apa yang kamu minta**, `composer.lock` berisi **apa yang benar-benar terpasang**. Jika `composer.lock` sudah ada, `composer install` memakai versi di dalamnya, bukan versi terbaru. Jika belum ada, Composer menentukan versi dari `composer.json` lalu membuat `composer.lock` ([dokumentasi `install`](https://getcomposer.org/doc/03-cli.md#install-i)).
